@@ -1,13 +1,17 @@
-let mongoose = require('mongoose');
+const mongoose = require('mongoose');
 
-const server = '127.0.0.1:27017';
-const database = 'rest-api-workshop';
-const user = 'abdou';
-const password = 'abdou';
+const mongoUri = process.env.MONGODB_URI;
 
-mongoose.connect(`mongodb://${user}:${password}@${server}/${database}?authSource=admin&readPreference=primary&appname=MongoDB%20Compass%20Community&ssl=false`);
+if (!mongoUri) {
+    throw new Error('MONGODB_URI environment variable is required');
+}
 
-let CustomerSchema = new mongoose.Schema({
+mongoose.connect(mongoUri).catch(err => {
+    console.error('MongoDB connection failed:', err);
+    process.exit(1);
+});
+
+const CustomerSchema = new mongoose.Schema({
     name: String,
     email:{
         type: String,
